@@ -237,14 +237,18 @@ body {
 
 .board {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(8, 1fr); /* 8 categories */
     gap: 10px;
-    margin-bottom: 20px;
+    margin: 0 auto 20px auto; /* centers horizontally */
+    justify-content: center;  /* centers the grid */
+    max-width: 1200px;        /* keeps it nicely sized */
 }
+
 
 .category {
     background: #060d5e;
-    padding: 20px;
+    padding: 15px;
+    text-align: center;
     text-align: center;
     font-weight: bold;
     font-size: 1.1em;
@@ -254,7 +258,7 @@ body {
 
 .tile {
     background: #060d5e;
-    padding: 40px;
+    padding: 30px;
     text-align: center;
     font-size: 2em;
     font-weight: bold;

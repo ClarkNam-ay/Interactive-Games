@@ -26,182 +26,197 @@ function startGame(gameName) {
 
 // Jeopardy Game 1 Logic
 const categories = [
-  "Graph Basics",
-  "Graph Types",
-  "Graph Properties",
-  "Graph Terminology",
-  "Graph Representations",
-  "Tree Basics",
-  "Binary Tree Types",
-  "Tree Traversals",
+  "Network Patch Cords",
+  "Cable Specifications",
+  "Network Security Fundamentals",
+  "Security Technologies",
+  "Storage Types",
+  "Storage Operations",
+  "Network Security Concepts",
+  "Storage Solutions",
 ];
 
 const questions = {
-  "Graph Basics": {
+  "Network Patch Cords": {
     200: {
-      q: "What does 'V' represent in the graph formula G = (V, E)?",
-      a: "Set of vertices",
+      q: "What type of cable has RJ45 connectors at both ends for connecting computers and network devices?",
+      a: "Network patch cord",
     },
     400: {
-      q: "What is a non-linear data structure consisting of nodes and edges?",
-      a: "Graph",
+      q: "Which category of Ethernet cable supports up to 1 Gbps and is common in home networks?",
+      a: "Category 5e (Cat5e)",
     },
     600: {
-      q: "What term describes a point or object in a graph?",
-      a: "Vertex or Node",
-    },
-    800: { q: "What is the pair (v, w) in a graph called?", a: "Edge" },
-    1000: {
-      q: "What is the formula used to represent a graph?",
-      a: "G = (V, E)",
-    },
-  },
-  "Graph Types": {
-    200: { q: "What type of graph has no edges?", a: "Null Graph" },
-    400: {
-      q: "What is a graph with at least one loop or multiple edges called?",
-      a: "Multigraph",
-    },
-    600: {
-      q: "What type of graph has an edge between every pair of vertices?",
-      a: "Complete Graph",
+      q: "What type of patch cord has a shielding layer for better signal integrity and reduced EMI?",
+      a: "Shielded patch cord",
     },
     800: {
-      q: "What is a graph consisting of a single cycle called?",
-      a: "Cycle Graph",
+      q: "What is the wiring standard commonly used today for straight-through cables?",
+      a: "T568B",
     },
     1000: {
-      q: "What is a graph where all vertices have the same degree?",
-      a: "Regular Graph",
+      q: "What type of patch cord is used to connect similar devices like PC-to-PC or switch-to-switch?",
+      a: "Crossover patch cord",
     },
   },
-  "Graph Properties": {
+  "Cable Specifications": {
     200: {
-      q: "What is a graph called if all vertices are connected by some path?",
-      a: "Connected Graph",
+      q: "What type of patch cord uses solid wire for each conductor, offering lower signal loss?",
+      a: "Solid patch cable",
     },
     400: {
-      q: "What type of graph has edges with values like distance or time?",
-      a: "Weighted Graph",
+      q: "What type of patch cord uses multiple metal strands per conductor for flexibility?",
+      a: "Stranded patch cord",
     },
     600: {
-      q: "What is a graph with directed edges called?",
-      a: "Directed Graph or Digraph",
+      q: "What category supports up to 10 Gbps over short distances with reduced interference?",
+      a: "Category 6 (Cat6)",
     },
     800: {
-      q: "What is an edge that starts and ends on the same vertex called?",
-      a: "Loop",
+      q: "What type of patch cord has no metal shielding layer and is suitable for general environments?",
+      a: "Unshielded patch cord",
     },
     1000: {
-      q: "What is a path that begins and ends at the same node called?",
-      a: "Cycle",
+      q: "What is the key advantage of Ethernet patch cords that allows for easy setup?",
+      a: "Easy to install and connect",
     },
   },
-  "Graph Terminology": {
+  "Network Security Fundamentals": {
     200: {
-      q: "What is the number of edges touching a vertex called?",
-      a: "Degree",
+      q: "What is the practice of protecting computer networks from unauthorized access or attacks?",
+      a: "Network security",
     },
     400: {
-      q: "What term describes two vertices connected directly by an edge?",
-      a: "Adjacent or Neighbors",
+      q: "What type of network security controls user behavior and permissions?",
+      a: "Administrative network security",
     },
     600: {
-      q: "What is a sequence of edges from one vertex to another called?",
-      a: "Path",
+      q: "What basic level of network security uses devices like biometric systems?",
+      a: "Physical network security",
     },
-    800: { q: "What is a graph with no cycles called?", a: "Acyclic Graph" },
+    800: {
+      q: "What type of security focuses on protecting stored or transmitted data?",
+      a: "Technical network security",
+    },
     1000: {
-      q: "What is a digraph where every pair of vertices has a path in both directions?",
-      a: "Strongly Connected",
+      q: "What device or software monitors traffic and enforces security rules?",
+      a: "Firewall",
     },
   },
-  "Graph Representations": {
+  "Security Technologies": {
     200: {
-      q: "What is a common matrix used to represent a graph?",
-      a: "Adjacency Matrix",
+      q: "What security technique isolates suspicious files to detect malicious activity?",
+      a: "Sandboxing",
     },
     400: {
-      q: "What graph representation uses a list of neighbors for each vertex?",
-      a: "Adjacency List",
+      q: "What software prevents and removes viruses, trojans, and worms?",
+      a: "Antivirus/Anti-malware software",
     },
     600: {
-      q: "Which representation is more space-efficient for sparse graphs?",
-      a: "Adjacency List",
+      q: "What security type divides traffic into categories for better control?",
+      a: "Network segmentation",
     },
     800: {
-      q: "In an adjacency matrix, what does a 1 represent?",
-      a: "An edge between two vertices",
+      q: "What process verifies which devices can connect securely to a network?",
+      a: "Network Access Control (NAC)",
     },
     1000: {
-      q: "Which representation allows faster edge lookup?",
-      a: "Adjacency Matrix",
+      q: "What encryption-based system protects connections over public networks?",
+      a: "VPN Security",
     },
   },
-  "Tree Basics": {
+  "Storage Types": {
     200: {
-      q: "What is a hierarchical structure with parent-child relationships?",
-      a: "Tree",
-    },
-    400: { q: "What is the top node of a tree called?", a: "Root" },
-    600: { q: "What are nodes with no children called?", a: "Leaf nodes" },
-    800: {
-      q: "What is the process of visiting every node in a tree called?",
-      a: "Traversal",
-    },
-    1000: {
-      q: "What is a tree where each node has at most two children?",
-      a: "Binary Tree",
-    },
-  },
-  "Binary Tree Types": {
-    200: {
-      q: "What BST maintains height balance with at most one difference?",
-      a: "AVL Tree",
+      q: "What storage is physically attached to one server, offering fast but non-shareable data access?",
+      a: "DAS (Direct Attached Storage)",
     },
     400: {
-      q: "What tree has left children less than and right children greater than the parent?",
-      a: "Binary Search Tree (BST)",
+      q: "What centralized storage device connects over a network for file sharing?",
+      a: "NAS (Network Attached Storage)",
     },
     600: {
-      q: "What is a binary tree where all levels are fully filled except possibly the last?",
-      a: "Complete Binary Tree",
+      q: "What dedicated high-speed storage network is for mission-critical applications?",
+      a: "SAN (Storage Area Network)",
     },
     800: {
-      q: "What is a binary tree where each node has either 0 or 2 children?",
-      a: "Full Binary Tree",
+      q: "What type of storage that include AWS S3, Google Cloud, and Azure Blob?",
+      a: "Cloud storage",
     },
     1000: {
-      q: "What is a binary tree where all leaf nodes are at the same level?",
-      a: "Perfect Binary Tree",
+      q: "What tool is commonly used for redundancy and performance in backup systems?",
+      a: "RAID",
     },
   },
-  "Tree Traversals": {
+  "Storage Operations": {
     200: {
-      q: "What traversal visits nodes level by level?",
-      a: "Breadth-First Search (BFS)",
+      q: "What backup strategy involves multiple data copies across systems for availability?",
+      a: "Data replication",
     },
     400: {
-      q: "What DFS traversal visits root, then left, then right?",
-      a: "Preorder",
+      q: "What process eliminates redundant data copies to save space?",
+      a: "Deduplication",
     },
     600: {
-      q: "What DFS traversal visits left, root, then right?",
-      a: "Inorder",
+      q: "What tool is used for recovering data and operations after a system failure?",
+      a: "Disaster Recovery (DR)",
     },
     800: {
-      q: "What DFS traversal visits left, right, then root?",
-      a: "Postorder",
+      q: "What type of replication copies data instantly?",
+      a: "Synchronous replication",
     },
     1000: {
-      q: "What are the two main categories of tree traversal methods?",
-      a: "BFS and DFS",
+      q: "What three words summarize enterprise storage goals: Safe, Accessible, and ____?",
+      a: "Fast",
+    },
+  },
+  "Network Security Concepts": {
+    200: {
+      q: "What are the three levels of network security?",
+      a: "Physical, Technical, Administrative",
+    },
+    400: {
+      q: "What security method creates isolated environments for testing suspicious files?",
+      a: "Sandboxing",
+    },
+    600: {
+      q: "What system controls which devices can access a network?",
+      a: "Network Access Control (NAC)",
+    },
+    800: {
+      q: "What divides a network into segments for better security control?",
+      a: "Network segmentation",
+    },
+    1000: {
+      q: "What provides encrypted connections over public networks?",
+      a: "VPN (Virtual Private Network)",
+    },
+  },
+  "Storage Solutions": {
+    200: {
+      q: "What are the three major types of storage?",
+      a: "DAS, NAS, SAN",
+    },
+    400: {
+      q: "What are the three pillars that keep enterprise data safe and efficient?",
+      a: "Safe, Accessible, Fast",
+    },
+    600: {
+      q: "What are the two types of data replication?",
+      a: "Synchronous and Asynchronous",
+    },
+    800: {
+      q: "What technology eliminates duplicate data to save storage space?",
+      a: "Deduplication",
+    },
+    1000: {
+      q: "What provides immediate data copying between systems?",
+      a: "Synchronous replication",
     },
   },
 };
 
-let currentPlayer = 1;
-let scores = { player1: 0, player2: 0 };
+// let currentPlayer = 1;
+// let scores = { player1: 0, player2: 0 };
 let currentValue = 0;
 let answeredQuestions = new Set();
 
@@ -221,7 +236,7 @@ function initBoard() {
     categories.forEach((category) => {
       const tile = document.createElement("div");
       tile.className = "tile";
-      tile.textContent = `$${value}`;
+      tile.textContent = `${value}`;
       tile.onclick = () => openQuestion(category, value);
       tile.dataset.id = `${category}-${value}`;
       board.appendChild(tile);
@@ -229,17 +244,20 @@ function initBoard() {
   });
 }
 
+let currentTile = null; // 🔹 Add this global variable to track which tile was clicked
+
 function openQuestion(category, value) {
-  const questionId = `${category}-${value}`;
-  if (answeredQuestions.has(questionId)) return;
+    const questionId = `${category}-${value}`;
+    if (answeredQuestions.has(questionId)) return;
 
-  currentValue = value;
-  const question = questions[category][value];
+    currentValue = value;
+    const question = questions[category][value];
+    currentTile = document.querySelector(`[data-id="${category}-${value}"]`); // save the tile
 
-  document.getElementById("questionText").textContent = question.q;
-  document.getElementById("answerReveal").textContent = question.a;
-  document.getElementById("answerReveal").classList.remove("show");
-  document.getElementById("modal").classList.add("active");
+    document.getElementById('questionText').textContent = question.q;
+    document.getElementById('answerReveal').textContent = question.a;
+    document.getElementById('answerReveal').classList.remove('show');
+    document.getElementById('modal').classList.add('active');
 }
 
 function showAnswer() {
@@ -247,35 +265,15 @@ function showAnswer() {
 }
 
 function scoreAnswer(isCorrect) {
-  const questionId = document.querySelector(
-    ".modal.active #questionText"
-  ).textContent;
-  const tiles = document.querySelectorAll("#board .tile");
-
-  tiles.forEach((tile) => {
-    if (tile.textContent === `$${currentValue}`) {
-      const category =
-        categories[Array.from(tiles).indexOf(tile) % categories.length];
-      if (questions[category] && questions[category][currentValue]) {
-        const tileId = `${category}-${currentValue}`;
-        if (questions[category][currentValue].q === questionId) {
-          tile.classList.add("answered");
-          answeredQuestions.add(tileId);
-        }
-      }
+    if (currentTile) {
+        currentTile.classList.add('answered'); // only the clicked tile
+        answeredQuestions.add(currentTile.dataset.id);
     }
-  });
 
-  if (isCorrect) {
-    scores[`player${currentPlayer}`] += currentValue;
-  } else {
-    scores[`player${currentPlayer}`] -= currentValue;
-  }
-
-  updateScores();
-  closeModal();
-  currentPlayer = currentPlayer === 1 ? 2 : 1;
+    closeModal();
+    currentTile = null; // reset
 }
+
 
 function updateScores() {
   document.getElementById("player1Score").textContent = `$${scores.player1}`;
@@ -290,7 +288,7 @@ function resetGame() {
   scores = { player1: 0, player2: 0 };
   currentPlayer = 1;
   answeredQuestions.clear();
-  updateScores();
+  // updateScores();
   initBoard();
 }
 
@@ -362,7 +360,7 @@ function scoreAnswer2(isCorrect) {
   } else {
     // Wrong answer: subtract base value
     scores2[`player${currentPlayer2}`] -= currentQuestion2.value;
-    updateScores2();
+    // updateScores2();
     currentPlayer2 = currentPlayer2 === 1 ? 2 : 1;
   }
 }
