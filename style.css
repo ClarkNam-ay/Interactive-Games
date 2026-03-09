@@ -415,6 +415,11 @@ button {
     perspective: 800px;
 }
 
+.mystery-box:hover .box-front {
+    transform: rotateY(20deg);
+    filter: brightness(0.8);
+}
+
 .box-front, .box-back {
     position: absolute;
     width: 100%;

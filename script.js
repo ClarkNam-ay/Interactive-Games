@@ -26,191 +26,159 @@ function startGame(gameName) {
 
 // Jeopardy Game 1 Logic
 const categories = [
-  "Network Patch Cords",
-  "Cable Specifications",
-  "Network Security Fundamentals",
-  "Security Technologies",
-  "Storage Types",
-  "Storage Operations",
-  "Network Security Concepts",
-  "Storage Solutions",
+  "DIKW Mixed Set 1",
+  "DIKW Mixed Set 2",
+  "DIKW Mixed Set 3",
+  "DIKW Mixed Set 4",
+  "DIKW Mixed Set 5",
+  "DIKW Mixed Set 6",
+  "DIKW Mixed Set 7",
+  "DIKW Mixed Set 8",
 ];
 
 const questions = {
-  "Network Patch Cords": {
+  "DIKW Mixed Set 1": {
     200: {
-      q: "What type of cable has RJ45 connectors at both ends for connecting computers and network devices?",
-      a: "Network patch cord",
+      q: "I will schedule a review session before the final exam.",
+      a: "Wisdom",
     },
-    400: {
-      q: "Which category of Ethernet cable supports up to 1 Gbps and is common in home networks?",
-      a: "Category 5e (Cat5e)",
-    },
+    400: { q: "42, 56, 61, 70", a: "Data" },
     600: {
-      q: "What type of patch cord has a shielding layer for better signal integrity and reduced EMI?",
-      a: "Shielded patch cord",
+      q: "These numbers represent student quiz scores.",
+      a: "Information",
     },
     800: {
-      q: "What is the wiring standard commonly used today for straight-through cables?",
-      a: "T568B",
+      q: "Students improve when practice quizzes are given.",
+      a: "Knowledge",
     },
     1000: {
-      q: "What type of patch cord is used to connect similar devices like PC-to-PC or switch-to-switch?",
-      a: "Crossover patch cord",
+      q: "Most students passed, showing the lesson was understood.",
+      a: "Knowledge",
     },
   },
-  "Cable Specifications": {
+
+  "DIKW Mixed Set 2": {
     200: {
-      q: "What type of patch cord uses solid wire for each conductor, offering lower signal loss?",
-      a: "Solid patch cable",
+      q: "The school should upgrade bandwidth for smoother learning.",
+      a: "Wisdom",
     },
     400: {
-      q: "What type of patch cord uses multiple metal strands per conductor for flexibility?",
-      a: "Stranded patch cord",
+      q: "The campus Wi-Fi is currently running at 5 Mbps.",
+      a: "Information",
     },
-    600: {
-      q: "What category supports up to 10 Gbps over short distances with reduced interference?",
-      a: "Category 6 (Cat6)",
-    },
+    600: { q: "Internet speed: 5 Mbps", a: "Data" },
     800: {
-      q: "What type of patch cord has no metal shielding layer and is suitable for general environments?",
-      a: "Unshielded patch cord",
+      q: "Slow internet affects online class participation.",
+      a: "Knowledge",
     },
     1000: {
-      q: "What is the key advantage of Ethernet patch cords that allows for easy setup?",
-      a: "Easy to install and connect",
+      q: "Network congestion often happens during peak hours.",
+      a: "Knowledge",
     },
   },
-  "Network Security Fundamentals": {
+
+  "DIKW Mixed Set 3": {
     200: {
-      q: "What is the practice of protecting computer networks from unauthorized access or attacks?",
-      a: "Network security",
+      q: "Hot temperatures increase the risk of heat exhaustion.",
+      a: "Knowledge",
     },
     400: {
-      q: "What type of network security controls user behavior and permissions?",
-      a: "Administrative network security",
+      q: "Heat waves usually happen during dry season months.",
+      a: "Knowledge",
     },
-    600: {
-      q: "What basic level of network security uses devices like biometric systems?",
-      a: "Physical network security",
-    },
+    600: { q: "Temperature: 38°C", a: "Data" },
     800: {
-      q: "What type of security focuses on protecting stored or transmitted data?",
-      a: "Technical network security",
+      q: "People should stay hydrated and avoid outdoor work at noon.",
+      a: "Wisdom",
     },
     1000: {
-      q: "What device or software monitors traffic and enforces security rules?",
-      a: "Firewall",
+      q: "Today is extremely hot compared to yesterday.",
+      a: "Information",
     },
   },
-  "Security Technologies": {
+
+  "DIKW Mixed Set 4": {
     200: {
-      q: "What security technique isolates suspicious files to detect malicious activity?",
-      a: "Sandboxing",
+      q: "Twelve students were absent during Friday’s class.",
+      a: "Information",
     },
     400: {
-      q: "What software prevents and removes viruses, trojans, and worms?",
-      a: "Antivirus/Anti-malware software",
+      q: "I should contact students to check if support is needed.",
+      a: "Wisdom",
     },
-    600: {
-      q: "What security type divides traffic into categories for better control?",
-      a: "Network segmentation",
-    },
-    800: {
-      q: "What process verifies which devices can connect securely to a network?",
-      a: "Network Access Control (NAC)",
-    },
+    600: { q: "12 students absent", a: "Data" },
+    800: { q: "Absenteeism is higher during rainy weather.", a: "Knowledge" },
     1000: {
-      q: "What encryption-based system protects connections over public networks?",
-      a: "VPN Security",
+      q: "Attendance trends can indicate student engagement.",
+      a: "Knowledge",
     },
   },
-  "Storage Types": {
+
+  "DIKW Mixed Set 5": {
     200: {
-      q: "What storage is physically attached to one server, offering fast but non-shareable data access?",
-      a: "DAS (Direct Attached Storage)",
+      q: "Customer demand increases when promotions are offered.",
+      a: "Knowledge",
     },
-    400: {
-      q: "What centralized storage device connects over a network for file sharing?",
-      a: "NAS (Network Attached Storage)",
-    },
-    600: {
-      q: "What dedicated high-speed storage network is for mission-critical applications?",
-      a: "SAN (Storage Area Network)",
-    },
-    800: {
-      q: "What type of storage that include AWS S3, Google Cloud, and Azure Blob?",
-      a: "Cloud storage",
-    },
+    400: { q: "Sales: ₱120,000", a: "Data" },
+    600: { q: "The business earned ₱120,000 this month.", a: "Information" },
+    800: { q: "Sales rose because of the new product launch.", a: "Knowledge" },
     1000: {
-      q: "What tool is commonly used for redundancy and performance in backup systems?",
-      a: "RAID",
+      q: "The company should continue marketing the new product.",
+      a: "Wisdom",
     },
   },
-  "Storage Operations": {
+
+  "DIKW Mixed Set 6": {
     200: {
-      q: "What backup strategy involves multiple data copies across systems for availability?",
-      a: "Data replication",
+      q: "Deleting unnecessary files will improve computer speed.",
+      a: "Wisdom",
     },
     400: {
-      q: "What process eliminates redundant data copies to save space?",
-      a: "Deduplication",
+      q: "Full storage can slow down overall system performance.",
+      a: "Knowledge",
     },
     600: {
-      q: "What tool is used for recovering data and operations after a system failure?",
-      a: "Disaster Recovery (DR)",
+      q: "Large unused files often cause storage overload.",
+      a: "Knowledge",
+    },
+    800: { q: "The computer storage is almost full at 92%.", a: "Information" },
+    1000: { q: "Disk usage: 92%", a: "Data" },
+  },
+
+  "DIKW Mixed Set 7": {
+    200: { q: "High blood sugar may indicate diabetes risk.", a: "Knowledge" },
+    400: { q: "Blood sugar level: 210 mg/dL", a: "Data" },
+    600: {
+      q: "The patient should consult a doctor and adjust diet immediately.",
+      a: "Wisdom",
     },
     800: {
-      q: "What type of replication copies data instantly?",
-      a: "Synchronous replication",
+      q: "The patient’s blood sugar is higher than normal.",
+      a: "Information",
     },
     1000: {
-      q: "What three words summarize enterprise storage goals: Safe, Accessible, and ____?",
-      a: "Fast",
+      q: "Diet and lifestyle strongly affect sugar levels.",
+      a: "Knowledge",
     },
   },
-  "Network Security Concepts": {
+
+  "DIKW Mixed Set 8": {
     200: {
-      q: "What are the three levels of network security?",
-      a: "Physical, Technical, Administrative",
+      q: "Flood risks increase when drainage systems are blocked.",
+      a: "Knowledge",
     },
-    400: {
-      q: "What security method creates isolated environments for testing suspicious files?",
-      a: "Sandboxing",
-    },
+    400: { q: "Rainfall: 150 mm", a: "Data" },
     600: {
-      q: "What system controls which devices can access a network?",
-      a: "Network Access Control (NAC)",
+      q: "Excessive rain can lead to flooding in low areas.",
+      a: "Knowledge",
     },
     800: {
-      q: "What divides a network into segments for better security control?",
-      a: "Network segmentation",
+      q: "Residents should prepare emergency kits and stay alert.",
+      a: "Wisdom",
     },
     1000: {
-      q: "What provides encrypted connections over public networks?",
-      a: "VPN (Virtual Private Network)",
-    },
-  },
-  "Storage Solutions": {
-    200: {
-      q: "What are the three major types of storage?",
-      a: "DAS, NAS, SAN",
-    },
-    400: {
-      q: "What are the three pillars that keep enterprise data safe and efficient?",
-      a: "Safe, Accessible, Fast",
-    },
-    600: {
-      q: "What are the two types of data replication?",
-      a: "Synchronous and Asynchronous",
-    },
-    800: {
-      q: "What technology eliminates duplicate data to save storage space?",
-      a: "Deduplication",
-    },
-    1000: {
-      q: "What provides immediate data copying between systems?",
-      a: "Synchronous replication",
+      q: "Heavy rainfall was recorded in the province today.",
+      a: "Information",
     },
   },
 };
@@ -247,17 +215,17 @@ function initBoard() {
 let currentTile = null; // 🔹 Add this global variable to track which tile was clicked
 
 function openQuestion(category, value) {
-    const questionId = `${category}-${value}`;
-    if (answeredQuestions.has(questionId)) return;
+  const questionId = `${category}-${value}`;
+  if (answeredQuestions.has(questionId)) return;
 
-    currentValue = value;
-    const question = questions[category][value];
-    currentTile = document.querySelector(`[data-id="${category}-${value}"]`); // save the tile
+  currentValue = value;
+  const question = questions[category][value];
+  currentTile = document.querySelector(`[data-id="${category}-${value}"]`); // save the tile
 
-    document.getElementById('questionText').textContent = question.q;
-    document.getElementById('answerReveal').textContent = question.a;
-    document.getElementById('answerReveal').classList.remove('show');
-    document.getElementById('modal').classList.add('active');
+  document.getElementById("questionText").textContent = question.q;
+  document.getElementById("answerReveal").textContent = question.a;
+  document.getElementById("answerReveal").classList.remove("show");
+  document.getElementById("modal").classList.add("active");
 }
 
 function showAnswer() {
@@ -265,15 +233,14 @@ function showAnswer() {
 }
 
 function scoreAnswer(isCorrect) {
-    if (currentTile) {
-        currentTile.classList.add('answered'); // only the clicked tile
-        answeredQuestions.add(currentTile.dataset.id);
-    }
+  if (currentTile) {
+    currentTile.classList.add("answered"); // only the clicked tile
+    answeredQuestions.add(currentTile.dataset.id);
+  }
 
-    closeModal();
-    currentTile = null; // reset
+  closeModal();
+  currentTile = null; // reset
 }
-
 
 function updateScores() {
   document.getElementById("player1Score").textContent = `$${scores.player1}`;
@@ -421,8 +388,8 @@ function revealMysteryBox(index) {
       i === index
         ? formatted
         : mysteryScores3[i] >= 0
-        ? `+${mysteryScores3[i]}`
-        : `${mysteryScores3[i]}`;
+          ? `+${mysteryScores3[i]}`
+          : `${mysteryScores3[i]}`;
     box.classList.add("revealed");
     box.classList.add(mysteryScores3[i] >= 0 ? "positive" : "negative");
     box.onclick = null;
