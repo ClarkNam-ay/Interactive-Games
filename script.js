@@ -21,6 +21,15 @@ function startGame(gameName) {
   } else if (gameName === "jeopardy2") {
     showSection("jeopardy2Game");
     initBoard2();
+  } else if (gameName === "shuffle") {
+    showSection("shuffleGame");
+
+    // initialize UI safely
+    renderShufflePills();
+
+    // reset display defaults (important)
+    document.getElementById("nameRoulette").textContent = "Press Start";
+    document.getElementById("questionRoulette").textContent = "Waiting...";
   }
 }
 
@@ -424,3 +433,165 @@ function scoreAnswer2(isCorrect) {
     currentPlayer2 = currentPlayer2 === 1 ? 2 : 1;
   }
 }
+
+// ===== Lucky Shuffle Data =====
+const names = [
+  "JESSIE  A.",
+  "SYVEL  A.",
+  "VAN KIM  M.",
+  "REYMAR JAY  V.",
+  "DENVER  Y.",
+  "JAMAICA  S.",
+  "ANGEL SHI  M.",
+  "JOE NILO  C.",
+  "JOSE NINO  A.",
+  "JUMAFE  A.",
+  "AAMIR  M.",
+  "MAIVE NICOLE  E.",
+  "KIMBERLY  F.",
+  "PRECIOUS  A.",
+  "IRIJA MARIE  P.",
+  "MA. TRESA  N.",
+  "CRIZA JANE  C.",
+  "BRITNEY SHINE  V.",
+  "AIREN MAE  E.",
+  "GICHELLE  O.",
+  "JESUM  A.",
+  "RHEA MAE  B.",
+  "RIZA MAE  M.",
+  "NICOLE  T.",
+  "KELVIN MARIOUS  C.",
+  "GYLNDON  A.",
+];
+let remainingNames = [...names];
+let shuffleSpinning = false;
+
+const shuffleQuestions = [
+  "What does CRUD stand for?",
+  "Give one example of a Create operation.",
+  "Give one example of a Read operation.",
+  "Give one example of an Update operation.",
+  "Give one example of a Delete operation.",
+  "Which CRUD operation is used when adding new data?",
+  "Which operation is used to display or view data?",
+  "Which operation is used to modify existing data?",
+  "Which operation is used to remove data?",
+  "Can a system function properly without one of the CRUD operations? Why or why not?",
+  "Why is CRUD important in Information Management?",
+  "How does CRUD help in organizing data?",
+  "What problems can occur if data is not updated properly?",
+  "Why is deleting unnecessary data important?",
+  "How does CRUD help maintain data accuracy?",
+  "What type of system are you developing?",
+  "What data are you managing in your system?",
+  "How do you implement the Create function in your project?",
+  "How do you display or retrieve data (Read) in your system?",
+  "How do you update records in your system?",
+  "How do you delete records in your system?",
+  "Which CRUD operation was the hardest for you to implement? Why?",
+  "What common errors did you encounter while working on CRUD?",
+  "If your system had incorrect data, which CRUD operation would you check first? Why?",
+  "If you could improve one part of your system today, what would it be and why?",
+];
+
+function renderShufflePills() {
+  const row = document.getElementById("pillRow");
+  row.innerHTML = names
+    .map((n) => {
+      const used = !remainingNames.includes(n);
+      return `<span class="ls-pill ${used ? "used" : ""}">${n}</span>`;
+    })
+    .join("");
+
+  const used = names.length - remainingNames.length;
+  const progress = document.getElementById("shuffleProgress");
+  progress.textContent =
+    used === 0 ? "" : `${used} of ${names.length} names used`;
+}
+
+function spinRoulette(elementId, items, duration = 2000) {
+  return new Promise((resolve) => {
+    const el = document.getElementById(elementId);
+
+    if (!el) {
+      console.error("Element not found:", elementId);
+      resolve(items[0]);
+      return;
+    }
+
+    const card = el.closest(".ls-roulette-card");
+
+    if (card) card.classList.add("spinning");
+
+    const interval = setInterval(() => {
+      el.textContent = items[Math.floor(Math.random() * items.length)];
+    }, 80);
+
+    setTimeout(() => {
+      clearInterval(interval);
+      const final = items[Math.floor(Math.random() * items.length)];
+      el.textContent = final;
+
+      if (card) card.classList.remove("spinning");
+
+      resolve(final);
+    }, duration);
+  });
+}
+
+async function startShuffle() {
+  if (shuffleSpinning) return;
+
+  if (remainingNames.length === 0) {
+    remainingNames = [...names];
+    renderShufflePills();
+  }
+
+  shuffleSpinning = true;
+  document.getElementById("shuffleStartBtn").disabled = true;
+
+  const name = await spinRoulette("nameRoulette", remainingNames, 2000);
+  remainingNames = remainingNames.filter((n) => n !== name);
+  renderShufflePills();
+
+  const question = await spinRoulette(
+    "questionRoulette",
+    shuffleQuestions,
+    2500,
+  );
+
+  document.getElementById("selectedName").textContent = name;
+  document.getElementById("selectedQuestion").textContent = question;
+
+  const modal = document.getElementById("shuffleModal");
+  if (modal) modal.classList.add("active");
+
+  shuffleSpinning = false;
+  document.getElementById("shuffleStartBtn").disabled = false;
+}
+
+function resetNames() {
+  remainingNames = [...names];
+  document.getElementById("nameRoulette").textContent = "Press start";
+  document.getElementById("questionRoulette").textContent = "Waiting...";
+  document.getElementById("shuffleResultCard").classList.remove("visible");
+  document.getElementById("shuffleEmptyMsg").style.display = "block";
+  document.getElementById("shuffleProgress").textContent = "";
+  renderShufflePills();
+}
+
+// Call once on load to initialize pills
+renderShufflePills();
+
+window.addEventListener("click", function (e) {
+  const modals = document.querySelectorAll(".modal.active");
+
+  modals.forEach((modal) => {
+    const content = modal.querySelector(".modal-content");
+
+    // If click is outside modal-content → close
+    if (!content.contains(e.target)) {
+      modal.classList.remove("active");
+    }
+  });
+});

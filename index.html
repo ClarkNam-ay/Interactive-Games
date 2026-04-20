@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -33,6 +33,12 @@
                 Mystery scores! Answer correctly to reveal 3 hidden boxes with
                 different point values!
               </p>
+            </div>
+
+            <div class="game-card" onclick="startGame('shuffle')">
+              <div class="game-icon">🎡</div>
+              <h2>Lucky Shuffle</h2>
+              <p>Spin the wheel to pick a random name and question!</p>
             </div>
 
             <div class="game-card disabled">
@@ -249,6 +255,66 @@
         </div>
       </div>
     </div>
+
+    <!-- Lucky Shuffle Game -->
+    <div id="shuffleGame" class="section">
+      <div class="jeopardy-game">
+        <header>
+          <h1>🎡 LUCKY SHUFFLE</h1>
+          <p style="color: #aaa; font-size: 1em; margin-top: -10px">
+            Spin. Pick. Answer.
+          </p>
+        </header>
+
+        <!-- Roulette Cards -->
+        <div class="ls-roulettes">
+          <div class="ls-roulette-card" id="nameBox">
+            <div class="ls-roulette-label">Name</div>
+            <div class="ls-roulette-value" id="nameRoulette">Press start</div>
+          </div>
+          <div class="ls-roulette-card" id="qBox">
+            <div class="ls-roulette-label">Question</div>
+            <div class="ls-roulette-value" id="questionRoulette">
+              Waiting...
+            </div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="ls-controls">
+          <button
+            class="ls-btn primary"
+            id="shuffleStartBtn"
+            onclick="startShuffle()"
+          >
+            Start shuffle
+          </button>
+          <button class="ls-btn" onclick="resetNames()">Reset names</button>
+        </div>
+
+        <!-- Name pills -->
+        <div class="ls-pill-row" id="pillRow"></div>
+
+        <!-- Progress text -->
+        <div class="ls-progress" id="shuffleProgress"></div>
+
+        <!-- Navigation -->
+        <div class="game-controls">
+          <button class="control-btn" onclick="showMainMenu()">
+            Main Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result display -->
+        <div class="modal" id="shuffleModal">
+          <div class="modal-content">
+            <h2 id="selectedName"></h2>
+            <div style="margin: 15px 0; height: 2px; background: #f4b942"></div>
+            <p id="selectedQuestion"></p>
+          </div>
+        </div>
 
     <script src="script.js"></script>
   </body>
