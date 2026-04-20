@@ -494,6 +494,8 @@ const shuffleQuestions = [
   "If you could improve one part of your system today, what would it be and why?",
 ];
 
+let remainingQuestions = [...shuffleQuestions];
+
 function renderShufflePills() {
   const row = document.getElementById("pillRow");
   row.innerHTML = names
@@ -520,22 +522,34 @@ function spinRoulette(elementId, items, duration = 2000) {
     }
 
     const card = el.closest(".ls-roulette-card");
-
     if (card) card.classList.add("spinning");
 
-    const interval = setInterval(() => {
+    let startTime = Date.now();
+    let delay = 50; // start fast
+
+    function spin() {
+      const elapsed = Date.now() - startTime;
+
+      // Change text
       el.textContent = items[Math.floor(Math.random() * items.length)];
-    }, 80);
 
-    setTimeout(() => {
-      clearInterval(interval);
-      const final = items[Math.floor(Math.random() * items.length)];
-      el.textContent = final;
+      // Increase delay gradually (slowdown effect)
+      delay += 10;
 
-      if (card) card.classList.remove("spinning");
+      if (elapsed < duration) {
+        setTimeout(spin, delay);
+      } else {
+        // Final stop
+        const final = items[Math.floor(Math.random() * items.length)];
+        el.textContent = final;
 
-      resolve(final);
-    }, duration);
+        if (card) card.classList.remove("spinning");
+
+        resolve(final);
+      }
+    }
+
+    spin();
   });
 }
 
@@ -554,11 +568,22 @@ async function startShuffle() {
   remainingNames = remainingNames.filter((n) => n !== name);
   renderShufflePills();
 
-  const question = await spinRoulette(
-    "questionRoulette",
-    shuffleQuestions,
-    2500,
-  );
+  // Spin visually using ALL questions (illusion 👀)
+  await spinRoulette("questionRoulette", shuffleQuestions, 2500);
+
+  // But ACTUAL selection is from remainingQuestions (no repeat 🔒)
+  if (remainingQuestions.length === 0) {
+    remainingQuestions = [...shuffleQuestions]; // reset when empty
+  }
+
+  const question =
+    remainingQuestions[Math.floor(Math.random() * remainingQuestions.length)];
+
+  // Remove selected question (like names)
+  remainingQuestions = remainingQuestions.filter((q) => q !== question);
+
+  // Force display the REAL selected one (override illusion)
+  document.getElementById("questionRoulette").textContent = question;
 
   document.getElementById("selectedName").textContent = name;
   document.getElementById("selectedQuestion").textContent = question;
@@ -572,11 +597,12 @@ async function startShuffle() {
 
 function resetNames() {
   remainingNames = [...names];
+  remainingQuestions = [...shuffleQuestions];
+
   document.getElementById("nameRoulette").textContent = "Press start";
   document.getElementById("questionRoulette").textContent = "Waiting...";
-  document.getElementById("shuffleResultCard").classList.remove("visible");
-  document.getElementById("shuffleEmptyMsg").style.display = "block";
   document.getElementById("shuffleProgress").textContent = "";
+
   renderShufflePills();
 }
 

@@ -490,6 +490,8 @@ button {
 
 .ls-roulette-card.spinning {
   border-color: #f4b942;
+  transform: scale(1.05);
+  transition: transform 0.2s;
 }
 
 .ls-roulette-label {
